@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+    namespace 'cn.rings.day'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cn.rings.day'
+        minSdk 26
+        targetSdk 35
+        testInstrumentationRunner 'cn.rings.day.Checks'
+        versionCode 7
+        versionName '0.5'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies { implementation 'com.google.mlkit:text-recognition-chinese:16.0.1' }

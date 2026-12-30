@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+ <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+ <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+ <uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>
+ <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove"/>
+ <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:icon="@mipmap/launcher" android:roundIcon="@mipmap/launcher" android:label="三环记账" android:allowBackup="false" android:supportsRtl="true">
+  <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <intent-filter><action android:name="android.intent.action.APPLICATION_PREFERENCES"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+   <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="image/*"/></intent-filter>
+  </activity>
+  <activity android:name=".Capture" android:configChanges="orientation|screenSize|keyboardHidden" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity="cn.rings.day.capture"/>
+  <service android:name=".SingleShot" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+           android:label="@string/shot_name" android:enabled="@bool/supports_single_shot" android:exported="true">
+   <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+   <meta-data android:name="android.accessibilityservice" android:resource="@xml/single_shot"/>
+  </service>
+  <service android:name=".Grab" android:exported="false" android:foregroundServiceType="mediaProjection"/>
+  <service android:name=".Tile" android:exported="true" android:label="识别记账" android:icon="@drawable/scan" android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+   <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+  </service>
+  <service android:name=".Listener" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" android:label="三环记账">
+   <intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter>
+  </service>
+  <receiver android:name=".Undo" android:exported="false"/><receiver android:name=".RingsWidget" android:exported="false" android:label="三环记账">
+   <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/><action android:name="android.intent.action.DATE_CHANGED"/><action android:name="android.intent.action.TIME_SET"/><action android:name="android.intent.action.TIMEZONE_CHANGED"/></intent-filter>
+   <meta-data android:name="android.appwidget.provider" android:resource="@xml/rings"/>
+  </receiver>
+ </application>
+</manifest>

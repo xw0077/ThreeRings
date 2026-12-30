@@ -1,0 +1,6 @@
+<resources>
+    <bool name="supports_single_shot">false</bool>
+    <string name="shot_name">三环记账 · 单次截屏</string>
+    <string name="shot_description">仅在你点下拉面板的「识别记账」时截取当前屏幕一次，在本机识别付款金额和日期。截图可能包含敏感内容，不会保存或上传。不读取界面控件或监听操作。可以随时关闭此服务。</string>
+    <string name="shot_summary">点击「识别记账」后截取一帧，在本机识别金额。</string>
+</resources>

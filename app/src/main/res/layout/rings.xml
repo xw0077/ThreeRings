@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/card" android:padding="6dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<ImageView android:id="@+id/today" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter"/>
+<ImageView android:id="@+id/month" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter"/>
+<ImageView android:id="@+id/goal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:scaleType="fitCenter"/>
+</LinearLayout>
+<TextView android:id="@+id/add" android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center" android:textColor="#DDFAFF" android:textSize="13sp" android:text="＋ 记一笔"/>
+</LinearLayout>
